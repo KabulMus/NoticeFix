@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
@@ -28,18 +27,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.ethan.noticefix.R
+import com.ethan.noticefix.dao.CustomIconDao
 import com.ethan.noticefix.dao.IconLibDao
 import com.ethan.noticefix.ui.theme.NoticeFixTheme
 import com.ethan.noticefix.utils.AppNotification
 import com.ethan.noticefix.utils.CommandUtil
+import com.ethan.noticefix.utils.TaskUtils
+import com.google.gson.Gson
 import java.io.InputStream
+import java.nio.charset.StandardCharsets
 
 open class MainActivity : ComponentActivity() {
 
@@ -52,6 +54,7 @@ open class MainActivity : ComponentActivity() {
                 MainScreen(
                     xposedActive = isModuleActive(),
                     onImportClick = { importLauncher.launch(Intent(Intent.ACTION_GET_CONTENT).apply { type = "application/json" }) },
+                    onExportClick = { exportLauncher.launch("noticefix_custom_icons.json") },
                     onManageClick = { startActivity(Intent(this, AppListActivity::class.java)) },
                     onResetNotice = { handleResetNotice() },
                     onRestartSystemUI = { CommandUtil.restartSystemUI(this) }
@@ -73,6 +76,31 @@ open class MainActivity : ComponentActivity() {
                 val stream: InputStream? = contentResolver.openInputStream(uri)
                 if (stream != null) IconLibDao.readAndInitIconLib(this, stream)
             }
+        }
+    }
+
+    /**
+     * 将各 App 的自定义图标配置导出为 JSON 文件
+     */
+    private val exportLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri == null) return@registerForActivityResult
+        TaskUtils.createTask {
+            try {
+                val allIcons = CustomIconDao.getAllCustomIcons(this).values.toList()
+                val json = Gson().toJson(allIcons)
+                contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(json.toByteArray(StandardCharsets.UTF_8))
+                }
+                runOnUiThread {
+                    Toast.makeText(this, getString(R.string.export_success), Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                runOnUiThread {
+                    Toast.makeText(this, getString(R.string.export_fail), Toast.LENGTH_SHORT).show()
+                }
+            }
+            null
         }
     }
 
@@ -98,6 +126,7 @@ open class MainActivity : ComponentActivity() {
 fun MainScreen(
     xposedActive: Boolean,
     onImportClick: () -> Unit,
+    onExportClick: () -> Unit,
     onManageClick: () -> Unit,
     onResetNotice: () -> Unit,
     onRestartSystemUI: () -> Unit
@@ -120,6 +149,16 @@ fun MainScreen(
 
             item {
                 ActionCard(
+                    title = stringResource(R.string.menu_manage_title),
+                    desc = stringResource(R.string.menu_manage_desc),
+                    icon = Icons.Default.List,
+                    onClick = onManageClick,
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            }
+
+            item {
+                ActionCard(
                     title = stringResource(R.string.menu_import_title),
                     desc = stringResource(R.string.menu_import_desc),
                     icon = ImageVector.vectorResource(R.drawable.ic_import),
@@ -130,11 +169,11 @@ fun MainScreen(
 
             item {
                 ActionCard(
-                    title = stringResource(R.string.menu_manage_title),
-                    desc = stringResource(R.string.menu_manage_desc),
-                    icon = Icons.Default.List,
-                    onClick = onManageClick,
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                    title = stringResource(R.string.menu_export_title),
+                    desc = stringResource(R.string.menu_export_desc),
+                    icon = ImageVector.vectorResource(R.drawable.ic_export),
+                    onClick = onExportClick,
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
                 )
             }
 

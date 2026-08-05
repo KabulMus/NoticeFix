@@ -22,6 +22,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -56,7 +57,6 @@ import com.ethan.noticefix.bean.AppInfo4View
 import com.ethan.noticefix.bean.CustomIconBean
 import com.ethan.noticefix.dao.AppUtil
 import com.ethan.noticefix.dao.CustomIconDao
-import com.ethan.noticefix.dao.GlobalConfigDao
 import com.ethan.noticefix.dao.IconLibDao
 import com.ethan.noticefix.ui.theme.NoticeFixTheme
 import com.ethan.noticefix.utils.ImageTools
@@ -323,20 +323,26 @@ fun AppListScreen(onBack: () -> Unit) {
             sheetState = sheetState,
             // 自带 scrim 盖不到状态栏, 且会与全屏遮罩双重变暗, 故禁用
             scrimColor = Color.Transparent,
+            // 忽略系统栏 insets: 让弹窗延伸到底部导航栏区域, 手势条与弹窗背景一致,
+            // 而不是露出被压暗的遮罩背景
+            windowInsets = WindowInsets(0, 0, 0, 0),
             dragHandle = { BottomSheetDefaults.DragHandle() }
         ) {
-            AppDetailContent(
-                app = selectedApp!!,
-                pendingBitmap = pendingImageBitmap,
-                onPickImage = {
-                    val request = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                    imagePickerLauncher.launch(request)
-                },
-                onSaveSuccess = {
-                    refreshKey++
-                    dismissSheet()
-                }
-            )
+            // 内容避开导航手势条, 保证底部控件不被遮挡
+            Box(Modifier.fillMaxWidth().navigationBarsPadding()) {
+                AppDetailContent(
+                    app = selectedApp!!,
+                    pendingBitmap = pendingImageBitmap,
+                    onPickImage = {
+                        val request = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        imagePickerLauncher.launch(request)
+                    },
+                    onSaveSuccess = {
+                        refreshKey++
+                        dismissSheet()
+                    }
+                )
+            }
         }
     }
     }
@@ -538,7 +544,9 @@ fun AppDetailContent(
         Text(text = stringResource(R.string.icon_bg_color), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Spacer(modifier = Modifier.height(12.dp))
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             val presetColors = listOf(

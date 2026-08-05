@@ -21,6 +21,10 @@
     <string name="reset_sent">Reset command sent</string>
     <string name="menu_import_title">Import Icon Pack</string>
     <string name="menu_import_desc">Import customization data from an external JSON file</string>
+    <string name="menu_export_title">Export Config</string>
+    <string name="menu_export_desc">Export all custom icon configurations to a JSON file</string>
+    <string name="export_success">Export successful</string>
+    <string name="export_fail">Export failed</string>
     <string name="menu_manage_title">App Manager</string>
     <string name="menu_manage_desc">Select an app to customize its icon and color</string>
     <string name="menu_reset_title">Reset &amp; Refresh</string>

@@ -21,6 +21,10 @@
     <string name="reset_sent">已发送重置指令</string>
     <string name="menu_import_title">导入图标包</string>
     <string name="menu_import_desc">从外部 JSON 文件批量导入定制数据</string>
+    <string name="menu_export_title">导出配置</string>
+    <string name="menu_export_desc">将所有 App 的自定义图标配置导出为 JSON 文件</string>
+    <string name="export_success">导出成功</string>
+    <string name="export_fail">导出失败</string>
     <string name="menu_manage_title">应用管理</string>
     <string name="menu_manage_desc">选择 App 进行独立的图标和颜色定制</string>
     <string name="menu_reset_title">重置并刷新</string>
