@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoticeFix</string>
+    <string name="app_type_system">[System app]: %1$s</string>
+    <string name="app_type_user">[User app]: %1$s</string>
+    <string name="app_filter_system">System Apps</string>
+    <string name="app_filter_custom_icon">Custom Icon</string>
+    <string name="app_filter_user">User Apps</string>
+    <string name="app_filter_icon_matched">Icon Lib Matched</string>
+    <string name="icon_func_lib">Icon Library</string>
+    <string name="icon_func_auto">Replace notification icons automatically</string>
+    <string name="icon_func_custom">Replace with custom notification icon</string>
+    <string name="icon_lib_refresh_tips">"Refresh successful, new icons added: "</string>
+    <string name="icon_lib_parse_failed">Failed to parse icon pack, please check the JSON format</string>
+    <string name="no_root">No ROOT access</string>
+    <string name="save_fail">Failed to save image</string>
+    <string name="save_success">Image saved</string>
+    <string name="app_filter_white_list">Whitelist</string>
+
+    <!-- MainActivity -->
+    <string name="reset_sent">Reset command sent</string>
+    <string name="menu_import_title">Import Icon Pack</string>
+    <string name="menu_import_desc">Import customization data from an external JSON file</string>
+    <string name="menu_manage_title">App Manager</string>
+    <string name="menu_manage_desc">Select an app to customize its icon and color</string>
+    <string name="menu_reset_title">Reset &amp; Refresh</string>
+    <string name="menu_reset_desc">Apply all changes immediately without restarting the phone</string>
+    <string name="restart_systemui">Restart SystemUI</string>
+    <string name="restart_systemui_confirm">Restart SystemUI?</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+    <string name="module_active">LSPosed module activated</string>
+    <string name="module_inactive">Module not activated</string>
+
+    <!-- AppListActivity -->
+    <string name="load_image_failed">Failed to load image</string>
+    <string name="search_apps">Search apps…</string>
+    <string name="system_apps">System apps</string>
+    <string name="customized">Customized</string>
+    <string name="recolored">Recolored</string>
+    <string name="icon_custom">Icon Customization</string>
+    <string name="change_image">Change Image</string>
+    <string name="remove_custom">Remove Customization</string>
+    <string name="grayscale">Grayscale</string>
+    <string name="invert_grayscale">Invert Grayscale</string>
+    <string name="rounded">Rounded</string>
+    <string name="icon_bg_color">Icon Background Color</string>
+    <string name="icon_position">Position &amp; Scale</string>
+    <string name="icon_scale">Scale</string>
+    <string name="icon_offset_x">X Offset</string>
+    <string name="icon_offset_y">Y Offset</string>
+    <string name="hex_input_label">Or enter a hex color manually</string>
+    <string name="save_confirm">Confirm &amp; Save</string>
+    <string name="icon_updated_preview">Icon updated, this notification is for preview</string>
+    <plurals name="app_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+
+    <!-- AppNotification -->
+    <string name="channel_chat">Chat</string>
+    <string name="channel_food">Food</string>
+</resources>

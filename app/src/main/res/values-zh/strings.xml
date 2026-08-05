@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoticeFix</string>
+    <string name="app_type_system">[系统应用]: %1$s</string>
+    <string name="app_type_user">[三方应用]: %1$s</string>
+    <string name="app_filter_system">系统应用</string>
+    <string name="app_filter_custom_icon">已自定义图标</string>
+    <string name="app_filter_user">三方应用</string>
+    <string name="app_filter_icon_matched">已匹配图标库</string>
+    <string name="icon_func_lib">图标库</string>
+    <string name="icon_func_auto">使用内置算法替换通知图标</string>
+    <string name="icon_func_custom">使用自定义替换通知图标</string>
+    <string name="icon_lib_refresh_tips">"刷新成功, 此次新增图标(个): "</string>
+    <string name="icon_lib_parse_failed">图标包解析失败, 请检查 JSON 格式</string>
+    <string name="no_root">没有 Root 权限</string>
+    <string name="save_fail">图片保存失败</string>
+    <string name="save_success">图片保存成功</string>
+    <string name="app_filter_white_list">白名单</string>
+
+    <!-- MainActivity -->
+    <string name="reset_sent">已发送重置指令</string>
+    <string name="menu_import_title">导入图标包</string>
+    <string name="menu_import_desc">从外部 JSON 文件批量导入定制数据</string>
+    <string name="menu_manage_title">应用管理</string>
+    <string name="menu_manage_desc">选择 App 进行独立的图标和颜色定制</string>
+    <string name="menu_reset_title">重置并刷新</string>
+    <string name="menu_reset_desc">立即应用所有修改，无需重启手机</string>
+    <string name="restart_systemui">重启 SystemUI</string>
+    <string name="restart_systemui_confirm">重启 SystemUI？</string>
+    <string name="confirm">确认</string>
+    <string name="cancel">取消</string>
+    <string name="module_active">LSPosed 模块已激活</string>
+    <string name="module_inactive">模块未激活</string>
+
+    <!-- AppListActivity -->
+    <string name="load_image_failed">加载图片失败</string>
+    <string name="search_apps">搜索应用…</string>
+    <string name="system_apps">系统应用</string>
+    <string name="customized">已定制</string>
+    <string name="recolored">已改色</string>
+    <string name="icon_custom">图标定制</string>
+    <string name="change_image">更换图片</string>
+    <string name="remove_custom">移除定制</string>
+    <string name="grayscale">灰度</string>
+    <string name="invert_grayscale">反色灰度</string>
+    <string name="rounded">圆角</string>
+    <string name="icon_bg_color">图标背景颜色</string>
+    <string name="icon_position">位置与缩放</string>
+    <string name="icon_scale">缩放</string>
+    <string name="icon_offset_x">X 偏移</string>
+    <string name="icon_offset_y">Y 偏移</string>
+    <string name="hex_input_label">或手动输入 Hex 色值</string>
+    <string name="save_confirm">确认并保存</string>
+    <string name="icon_updated_preview">图标已更新，此通知用于预览效果</string>
+    <plurals name="app_count">
+        <item quantity="other">%1$d 个应用</item>
+    </plurals>
+
+    <!-- AppNotification -->
+    <string name="channel_chat">聊天</string>
+    <string name="channel_food">美食</string>
+</resources>

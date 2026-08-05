@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Material 3 application theme with zero-color status bar. -->
+    <style name="Theme.NoticeFix" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Let system draw window background, zeroing out bar colors -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <style name="Theme.NoticeFix.NoActionBar" parent="Theme.NoticeFix" />
+</resources>
