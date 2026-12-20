@@ -402,6 +402,14 @@ fun AppListItem(app: AppInfo4View, iconCache: LruCache<String, Bitmap>, onClick:
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer
                 )
             )
+        } else if (app.noAutoFix) {
+            SuggestionChip(
+                onClick = { },
+                label = { Text(stringResource(R.string.no_processing)) },
+                colors = SuggestionChipDefaults.suggestionChipColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+                )
+            )
         }
     }
 }
@@ -430,6 +438,8 @@ fun AppDetailContent(
     var customHexColor by remember {
         mutableStateOf((existingBean?.iconColor ?: app.libIconColor ?: "").replace("#", ""))
     }
+    // 算法处理: 默认开启, 关闭后记录 noAutoFix=true, 该应用不再做自动灰度处理
+    var autoFixEnabled by remember(app.AppPkg) { mutableStateOf(existingBean?.noAutoFix != true) }
 
     val processedBitmap = remember(pendingBitmap, iconMode, isRounded, scalePercent, offsetX, offsetY) {
         var bmp = pendingBitmap ?: return@remember null
@@ -458,7 +468,31 @@ fun AppDetailContent(
         Text(text = app.AppPkg, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         
         Spacer(modifier = Modifier.height(24.dp))
-        
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.auto_fix_label),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    text = stringResource(R.string.auto_fix_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+            Switch(
+                checked = autoFixEnabled,
+                onCheckedChange = { autoFixEnabled = it }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         Text(text = stringResource(R.string.icon_custom), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -490,10 +524,10 @@ fun AppDetailContent(
             Spacer(modifier = Modifier.width(16.dp))
             Column {
                 Button(onClick = onPickImage) { Text(stringResource(R.string.change_image)) }
-                if (app.customIcon != null || app.customIconColor != null || app.libIcon != null) {
+                if (app.customIcon != null || app.customIconColor != null || app.libIcon != null || app.noAutoFix) {
                     TextButton(onClick = {
-                        // 只要存在自定义配置(图或色)就删除自定义条目
-                        if (app.customIcon != null || app.customIconColor != null) CustomIconDao.delete(context, app.AppPkg)
+                        // 只要存在自定义配置(图/色/关闭算法处理)就删除自定义条目
+                        if (app.customIcon != null || app.customIconColor != null || app.noAutoFix) CustomIconDao.delete(context, app.AppPkg)
                         if (app.libIcon != null) IconLibDao.delete(context, app.AppPkg)
                         onSaveSuccess()
                     }) { Text(stringResource(R.string.remove_custom), color = MaterialTheme.colorScheme.error) }
@@ -597,11 +631,20 @@ fun AppDetailContent(
                 }
                 // 保存时补回 # 前缀, 供 hooker 的 Color.parseColor 解析
                 bean.iconColor = if (customHexColor.isBlank()) "" else "#${customHexColor.trim()}"
+                bean.noAutoFix = !autoFixEnabled
                 if (processedBitmap != null) {
                     // processedBitmap 已包含标准化/灰度/反色/圆角等全部处理效果
                     bean.iconBase64 = ImageTools.bitmapToBase64(processedBitmap)
                 }
-                CustomIconDao.save(context, bean)
+                // 没有任何实际配置(无图标/无颜色/算法处理开启/无隐藏配置)时删除条目, 保持默认状态
+                val hasIcon = !bean.iconBase64.isNullOrEmpty()
+                val hasColor = !bean.iconColor.isNullOrEmpty()
+                val hasHidden = bean.noHandle || bean.expandHeadsUp || bean.expandStatusBar
+                if (!hasIcon && !hasColor && !bean.noAutoFix && !hasHidden) {
+                    if (existingBean != null) CustomIconDao.delete(context, app.AppPkg)
+                } else {
+                    CustomIconDao.save(context, bean)
+                }
                 onSaveSuccess()
             },
             modifier = Modifier.fillMaxWidth(),

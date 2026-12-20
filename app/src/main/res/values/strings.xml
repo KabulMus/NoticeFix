@@ -45,6 +45,9 @@
     <string name="icon_custom">图标定制</string>
     <string name="change_image">更换图片</string>
     <string name="remove_custom">移除定制</string>
+    <string name="no_processing">无处理</string>
+    <string name="auto_fix_label">算法处理</string>
+    <string name="auto_fix_desc">自动将不合规的通知图标处理为单色，关闭后此应用不做自动处理</string>
     <string name="grayscale">灰度</string>
     <string name="invert_grayscale">反色灰度</string>
     <string name="rounded">圆角</string>

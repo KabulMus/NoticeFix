@@ -799,8 +799,9 @@ public class SystemUIHooker implements IXposedHookLoadPackage {
                             }
                         }
                     }
-                    // 使用 算法 (仅在没有替换图标时)
-                    if (iconFuncStatus.iconFuncId == IconFunc.AUTO_FIX.funcId && !iconReplaced) {
+                    // 使用 算法 (仅在没有替换图标且未关闭该应用的算法处理时)
+                    if (iconFuncStatus.iconFuncId == IconFunc.AUTO_FIX.funcId && !iconReplaced
+                            && (customIconBean == null || !customIconBean.noAutoFix)) {
                         // 不是灰度才转换 不然算法么有意义
                         Bitmap bitmap = getBitmap4Icon(smallIcon, context);
                         if (!new ImageUtils().isGrayscale(bitmap)) {

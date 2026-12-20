@@ -45,6 +45,9 @@
     <string name="icon_custom">Icon Customization</string>
     <string name="change_image">Change Image</string>
     <string name="remove_custom">Remove Customization</string>
+    <string name="no_processing">No Processing</string>
+    <string name="auto_fix_label">Auto Processing</string>
+    <string name="auto_fix_desc">Automatically convert non-compliant notification icons to monochrome; when off, this app is left untouched</string>
     <string name="grayscale">Grayscale</string>
     <string name="invert_grayscale">Invert Grayscale</string>
     <string name="rounded">Rounded</string>

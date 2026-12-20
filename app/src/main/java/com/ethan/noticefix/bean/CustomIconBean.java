@@ -18,4 +18,8 @@ public class CustomIconBean {
     public boolean noHandle = false;
     public boolean expandHeadsUp = false;
     public boolean expandStatusBar = false;
+    /**
+     * 关闭该应用的内置算法自动修复 (AUTO_FIX), 默认 false 即启用
+     */
+    public boolean noAutoFix = false;
 }
